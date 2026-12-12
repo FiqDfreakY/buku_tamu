@@ -1,21 +1,33 @@
-# Buku Tamu (PHP)
+# Buku Tamu Kampus (PjBL 1 PWD)
 
-Aplikasi buku tamu sederhana: form HTML, method POST, validasi di sisi server, dan penyimpanan ke file teks (tanpa database).
+## Identitas
+- **Nama:** Roihan Syafiq Al Aziz
+- **NIM:** A12.2025.07389
+- **Kelompok:** A12.6301
+- **Tema:** Buku Tamu Kampus
 
-## Fitur
-- Form dengan input ber-atribut `name` (nama, email, pesan)
-- Hanya menerima method POST (405 + header `Allow: POST` jika tidak)
-- Validasi tipe data (`is_string`), panjang teks (`mb_strlen` UTF-8), format email
-- Output di-escape dengan `htmlspecialchars` (cegah XSS)
-- Pola Post/Redirect/Get setelah berhasil menyimpan
+## Tujuan dan Batas Sistem
+Aplikasi web sederhana untuk menerima tiga input (Nama, Email, Pesan) melalui metode POST, memvalidasinya di sisi server PHP, lalu menampilkan kembali hasilnya dengan *output encoding*. Data belum disimpan secara permanen (tanpa database) dan tidak mengirim email sungguhan.
 
-## Cara menjalankan
-1. Pastikan PHP terpasang (atau pakai XAMPP/Laragon), ekstensi `mbstring` aktif.
-2. Di folder proyek jalankan: `php -S localhost:8000`
-3. Buka http://localhost:8000
+## Cara Menjalankan
+- **Kebutuhan:** XAMPP (Apache + PHP 8.x dengan ekstensi `mbstring` aktif)
+- **Lokasi Folder:** `C:\xampp\htdocs\buku-tamu`
+- **URL:** `http://localhost/buku-tamu/index.php`
 
-## Struktur
-- `index.php`  : form + daftar tamu
-- `proses.php` : validasi dan penyimpanan
-- `style.css`  : tampilan
-- `data/`      : dibuat otomatis saat ada data pertama (berisi `tamu.txt`)
+## Aturan Input
+- **Nama:** Wajib diisi, maksimal 80 karakter setelah `trim`.
+- **Email:** Format email valid, maksimal 120 karakter.
+- **Pesan:** Wajib diisi, maksimal 500 karakter setelah `trim`.
+
+## Hasil Uji Aktual
+| ID Uji | Input / Tindakan | Harapan | Hasil Aktual | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| W12-01 | Nama: Rani, Email: rani@example.com, Pesan: Halo kampus | Sukses, data tampil (200) | *(Isi setelah kamu tes)* | L/G |
+| W12-02 | Nama: spasi saja (pakai `novalidate` sementara) | Ditolak, pesan error nama (422) | *(Isi setelah kamu tes)* | L/G |
+| W12-03 | Email: `rani@` (pakai `novalidate` sementara) | Ditolak, pesan error email (422) | *(Isi setelah kamu tes)* | L/G |
+| W12-04 | Pesan: `<b>Halo</b>` | Tampil literal `<b>Halo</b>`, tidak tebal | *(Isi setelah kamu tes)* | L/G |
+| W12-05 | Akses langsung `proses.php` lewat address bar (GET) | Ditolak, pesan gunakan form (405) | *(Isi setelah kamu tes)* | L/G |
+
+## Luaran Akhir
+- **Repository GitHub:** *(isi link repo kamu)*
+- **Video Demonstrasi:** *(isi link YouTube unlisted / Google Drive)*
